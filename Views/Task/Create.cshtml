@@ -1,0 +1,114 @@
+@model TaskManagementApp.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Create Task";
+}
+
+<div class="container">
+
+    <div class="card-custom">
+
+        <h2>Create Task</h2>
+
+        <!-- Validation Summary -->
+        <div id="errorBox" class="alert alert-danger d-none"></div>
+
+        <form asp-action="Create" method="post" onsubmit="return validateForm()">
+
+            <!-- Title -->
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input id="title" asp-for="Title" class="form-control" placeholder="Enter task title" />
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <input id="description" asp-for="Description" class="form-control" placeholder="Enter description" />
+            </div>
+
+            <!-- Due Date -->
+            <div class="mb-3">
+                <label class="form-label">Due Date</label>
+                <input id="dueDate" asp-for="DueDate" type="date" class="form-control" />
+            </div>
+
+            <!-- Status -->
+            <div class="mb-4">
+                <label class="form-label">Status</label>
+                <select id="status" asp-for="Status" class="form-select">
+                    <option value="">-- Select Status --</option>
+                    <option>Pending</option>
+                    <option>Completed</option>
+                </select>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-dark">Save Task</button>
+                <a href="/Task" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+function validateForm() {
+
+    let errors = [];
+
+    let title = document.getElementById("title").value.trim();
+    let description = document.getElementById("description").value.trim();
+    let dueDate = document.getElementById("dueDate").value;
+    let status = document.getElementById("status").value;
+
+    // TITLE VALIDATION
+    if (title === "") {
+        errors.push("Title is required.");
+    } else if (title.length < 3) {
+        errors.push("Title must be at least 3 characters.");
+    } else if (title.length > 50) {
+        errors.push("Title cannot exceed 50 characters.");
+    }
+
+    // DESCRIPTION (OPTIONAL)
+    if (description !== "") {
+        if (description.length < 5) {
+            errors.push("Description must be at least 5 characters.");
+        } else if (description.length > 200) {
+            errors.push("Description cannot exceed 200 characters.");
+        }
+    }
+
+    // DUE DATE VALIDATION
+    if (dueDate === "") {
+        errors.push("Please select a due date.");
+    }
+
+    // STATUS VALIDATION
+    if (status === "") {
+        errors.push("Please select a status.");
+    }
+
+    // DISPLAY ERRORS
+    let errorBox = document.getElementById("errorBox");
+
+    if (errors.length > 0) {
+        errorBox.classList.remove("d-none");
+
+        errorBox.innerHTML = "<ul>" +
+            errors.map(e => "<li>" + e + "</li>").join("") +
+            "</ul>";
+
+        return false;
+    }
+
+    // HIDE if no errors
+    errorBox.classList.add("d-none");
+
+    return true;
+}
+</script>

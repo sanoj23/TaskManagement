@@ -1,0 +1,28 @@
+@model TaskManagementApp.Models.TaskItem
+
+<tr data-status="@Model.Status">
+
+    <td><strong>@Model.Title</strong></td>
+
+    <td>
+        @(string.IsNullOrEmpty(Model.Description) ? "—" : Model.Description)
+    </td>
+
+    <td>@Model.DueDate?.ToString("MM/dd/yyyy")</td>
+
+    <td>
+        <span class="badge @(Model.Status == "Completed" ? "bg-success" : "bg-warning text-dark")">
+            @Model.Status
+        </span>
+    </td>
+
+    <td>
+        <a href="/Task/Edit/@Model.Id" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+        <a href="/Task/Delete/@Model.Id"
+           class="btn btn-sm btn-outline-danger"
+           onclick="return confirm('Delete this task?')">
+           Delete
+        </a>
+    </td>
+
+</tr>
